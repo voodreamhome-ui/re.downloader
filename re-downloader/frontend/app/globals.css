@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink dark:bg-ink dark:text-paper antialiased font-sans;
+  }
+  ::selection {
+    @apply bg-accent-light/50;
+  }
+  :focus-visible {
+    outline: 2px solid #5c7838;
+    outline-offset: 2px;
+  }
+  .dark :focus-visible {
+    outline-color: #bfd58f;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-3xl px-5 sm:px-6;
+  }
+  .container-wide {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-6;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.25em] text-muted font-mono;
+  }
+  .card {
+    @apply rounded-xl2 border border-line bg-white/70 backdrop-blur-sm shadow-xl shadow-black/5 dark:border-white/10 dark:bg-white/[.04];
+  }
+  .chip {
+    @apply rounded-full border border-black/10 bg-white/60 px-3.5 py-1.5 text-xs font-semibold dark:border-white/10 dark:bg-white/5;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-paper transition hover:opacity-85 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-paper dark:text-ink;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3 font-semibold transition hover:bg-black/[.04] dark:border-white/15 dark:hover:bg-white/[.06];
+  }
+  .prose-page a {
+    @apply text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent dark:text-accent-light;
+  }
+  .prose-page h2 {
+    @apply mt-10 text-2xl font-bold tracking-tight;
+  }
+  .prose-page h3 {
+    @apply mt-6 text-lg font-semibold;
+  }
+  .prose-page p, .prose-page li {
+    @apply mt-3 leading-7 text-[15px] text-ink/80 dark:text-paper/80;
+  }
+  .prose-page ul {
+    @apply list-disc pl-5;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(0,0,0,.06) 25%, rgba(0,0,0,.12) 37%, rgba(0,0,0,.06) 63%);
+  background-size: 400px 100%;
+  @apply animate-shimmer rounded-lg;
+}
+.dark .skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,.06) 25%, rgba(255,255,255,.14) 37%, rgba(255,255,255,.06) 63%);
+  background-size: 400px 100%;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

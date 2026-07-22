@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: re-downloader-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: CORS_ORIGINS
+        value: https://redownloader.com,https://re-downloader.vercel.app
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
+      - key: RATE_LIMIT_DOWNLOAD
+        value: 8/minute
+      - key: RATE_LIMIT_STREAM
+        value: 20/minute
+      - key: STREAM_TOKEN_TTL
+        value: "900"
+      - key: EXTRACT_TIMEOUT
+        value: "20"
+      - key: MAX_STREAM_BYTES
+        value: "524288000"

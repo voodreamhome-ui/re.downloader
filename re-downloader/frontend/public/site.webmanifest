@@ -1,0 +1,10 @@
+{
+  "name": "re. downloader",
+  "short_name": "re.",
+  "description": "Simpan video, foto & audio dari sosial media",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#efede8",
+  "theme_color": "#0d0d10",
+  "icons": []
+}
